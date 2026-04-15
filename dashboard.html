@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QMA - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Quantity Measurement App</div>
+  <div class="nav-user">
+    logged in as <span id="navUsername">-</span>
+    <button class="btn-logout" onclick="logout()">Logout</button>
+  </div>
+</nav>
+<div class="layout">
+  <aside>
+    <div class="sidebar-label">Operations</div>
+    <div class="sidebar-item active" onclick="showPage('compare')"><span class="sidebar-icon">⚖</span> Compare</div>
+    <div class="sidebar-item" onclick="showPage('convert')"><span class="sidebar-icon">↻</span> Convert</div>
+    <div class="sidebar-item" onclick="showPage('add')"><span class="sidebar-icon">+</span> Add</div>
+    <div class="sidebar-item" onclick="showPage('subtract')"><span class="sidebar-icon">-</span> Subtract</div>
+    <div class="sidebar-item" onclick="showPage('divide')"><span class="sidebar-icon">÷</span> Divide</div>
+    <div class="sidebar-label">Records</div>
+    <div class="sidebar-item" onclick="showPage('history')"><span class="sidebar-icon">📋</span> History</div>
+  </aside>
+  <main>
+    <div class="page active" id="page-compare">
+      <div class="page-title">Compare <span>Quantities</span></div>
+      <p class="page-sub">// check if two quantities are equal</p>
+      <div class="card">
+        <div class="card-title">Quantity A</div>
+        <div class="row">
+          <div><label>Value</label><input type="number" id="cmp-val1" placeholder="e.g. 1" /></div>
+          <div><label>Unit</label><select id="cmp-unit1"></select></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quantity B</div>
+        <div class="row">
+          <div><label>Value</label><input type="number" id="cmp-val2" placeholder="e.g. 12" /></div>
+          <div><label>Unit</label><select id="cmp-unit2"></select></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="doCompare()">Compare -></button>
+      <div class="result-label" style="margin-top:20px">Result</div>
+      <div class="result-box" id="cmp-result">-</div>
+    </div>
+
+    <div class="page" id="page-convert">
+      <div class="page-title">Convert <span>Units</span></div>
+      <p class="page-sub">// convert a value from one unit to another</p>
+      <div class="card">
+        <div class="row3">
+          <div><label>Value</label><input type="number" id="conv-val" placeholder="e.g. 1" /></div>
+          <div><label>From Unit</label><select id="conv-from"></select></div>
+          <div><label>To Unit</label><select id="conv-to"></select></div>
+        </div>
+        <br/>
+        <button class="btn btn-primary btn-sm" onclick="doConvert()">Convert -></button>
+        <div class="result-label" style="margin-top:16px">Result</div>
+        <div class="result-box" id="conv-result">-</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-add">
+      <div class="page-title">Add <span>Quantities</span></div>
+      <p class="page-sub">// add two quantities (same type)</p>
+      <div class="card">
+        <div class="row">
+          <div><label>Value A</label><input type="number" id="add-val1" placeholder="e.g. 1" /></div>
+          <div><label>Unit A</label><select id="add-unit1"></select></div>
+          <div><label>Value B</label><input type="number" id="add-val2" placeholder="e.g. 12" /></div>
+          <div><label>Unit B</label><select id="add-unit2"></select></div>
+        </div>
+        <br/>
+        <button class="btn btn-primary btn-sm" onclick="doAdd()">Add -></button>
+        <div class="result-label" style="margin-top:16px">Result</div>
+        <div class="result-box" id="add-result">-</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-subtract">
+      <div class="page-title">Subtract <span>Quantities</span></div>
+      <p class="page-sub">// subtract two quantities (same type)</p>
+      <div class="card">
+        <div class="row">
+          <div><label>Value A</label><input type="number" id="sub-val1" placeholder="e.g. 24" /></div>
+          <div><label>Unit A</label><select id="sub-unit1"></select></div>
+          <div><label>Value B</label><input type="number" id="sub-val2" placeholder="e.g. 12" /></div>
+          <div><label>Unit B</label><select id="sub-unit2"></select></div>
+        </div>
+        <br/>
+        <button class="btn btn-primary btn-sm" onclick="doSubtract()">Subtract -></button>
+        <div class="result-label" style="margin-top:16px">Result</div>
+        <div class="result-box" id="sub-result">-</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-divide">
+      <div class="page-title">Divide <span>Quantities</span></div>
+      <p class="page-sub">// divide two quantities</p>
+      <div class="card">
+        <div class="row">
+          <div><label>Value A</label><input type="number" id="div-val1" placeholder="e.g. 24" /></div>
+          <div><label>Unit A</label><select id="div-unit1"></select></div>
+          <div><label>Value B</label><input type="number" id="div-val2" placeholder="e.g. 12" /></div>
+          <div><label>Unit B</label><select id="div-unit2"></select></div>
+        </div>
+        <br/>
+        <button class="btn btn-primary btn-sm" onclick="doDivide()">Divide -></button>
+        <div class="result-label" style="margin-top:16px">Result</div>
+        <div class="result-box" id="div-result">-</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-history">
+      <div class="page-title">Operation <span>History</span></div>
+      <p class="page-sub">// only this account's saved calculations</p>
+      <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="loadHistory()">All</button>
+        <button class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);color:var(--text)" onclick="loadHistory('add')">Add</button>
+        <button class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);color:var(--text)" onclick="loadHistory('subtract')">Subtract</button>
+        <button class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);color:var(--text)" onclick="loadHistory('compare')">Compare</button>
+        <button class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);color:var(--text)" onclick="loadHistory('convert')">Convert</button>
+        <button class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);color:var(--text)" onclick="loadHistory('divide')">Divide</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteAllHistory()">Delete All</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Operation</th><th>Value</th><th>Unit</th><th>Action</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="5"><div class="empty-state"><div class="icon">📭</div>No records yet</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
